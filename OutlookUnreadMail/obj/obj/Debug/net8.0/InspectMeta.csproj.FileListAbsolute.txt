@@ -1,0 +1,4 @@
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net8.0\InspectMeta.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net8.0\InspectMeta.AssemblyInfoInputs.cache
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net8.0\InspectMeta.AssemblyInfo.cs
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net8.0\InspectMeta.csproj.CoreCompileInputs.cache

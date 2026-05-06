@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- SDK CmdPal v0.9+ — le Toolkit est bundlé dedans (pas de paquet séparé) -->
+    <PackageVersion Include="Microsoft.CommandPalette.Extensions" Version="0.9.260303001" />
+    <!-- Serveur COM WinRT out-of-process requis pour l'activation par CmdPal -->
+    <PackageVersion Include="Shmuelie.WinRTServer" Version="2.2.1" />
+    <!-- Windows App SDK -->
+    <PackageVersion Include="Microsoft.WindowsAppSDK" Version="1.6.250402001" />
+    <PackageVersion Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.1742" />
+  </ItemGroup>
+</Project>

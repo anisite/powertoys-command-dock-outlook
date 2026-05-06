@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10" xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10" xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3" xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10" xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities" IgnorableNamespaces="uap uap3 com rescap">
+  <Identity Name="OutlookUnreadMailExtension" Publisher="CN=Developer" Version="1.0.0.32" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Outlook - Courriels non lus</DisplayName>
+    <PublisherDisplayName>Developer</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="fr-CA" />
+    <Resource Language="en-US" />
+  </Resources>
+  <Applications>
+    <Application Id="OutlookUnreadMail" Executable="OutlookUnreadMail.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Outlook - Courriels non lus" Description="Affiche le nombre de courriels non lus Outlook dans le dock Command Palette" BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+      <Extensions>
+        <!-- Serveur COM out-of-process : Windows lance l'exe avec cet argument -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="OutlookUnreadMail.exe" Arguments="-RegisterProcessAsComServer" DisplayName="Outlook Unread Mail CmdPal Extension">
+              <com:Class Id="C8E3F7A2-1D4B-4E9C-8F2A-7B5D9E3C6A8F" DisplayName="Outlook Unread Mail Extension" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <!-- Enregistrement comme extension Command Palette -->
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.commandpalette" Id="OutlookUnreadMail" DisplayName="Outlook - Courriels non lus" Description="Courriels non lus Outlook dans le dock Command Palette" PublicFolder="Assets">
+            <uap3:Properties>
+              <CmdPalProvider>
+                <Activation>
+                  <CreateInstance ClassId="C8E3F7A2-1D4B-4E9C-8F2A-7B5D9E3C6A8F" />
+                </Activation>
+                <SupportedInterfaces>
+                  <Commands />
+                </SupportedInterfaces>
+              </CmdPalProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

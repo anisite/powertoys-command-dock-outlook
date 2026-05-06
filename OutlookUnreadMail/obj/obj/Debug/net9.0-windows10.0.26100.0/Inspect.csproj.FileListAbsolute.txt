@@ -1,0 +1,2 @@
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net9.0-windows10.0.26100.0\Inspect.csproj.AssemblyReference.cache
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\obj\Debug\net9.0-windows10.0.26100.0\Inspect.GeneratedMSBuildEditorConfig.editorconfig

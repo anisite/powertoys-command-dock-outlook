@@ -1,0 +1,1 @@
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\OutlookUnreadMail.csproj;x64
