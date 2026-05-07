@@ -20,7 +20,7 @@ public sealed partial class OutlookUnreadMailCommandProvider : CommandProvider
         Icon        = new IconInfo("");
 
         _outlookService = new OutlookService();
-        _page    = new UnreadEmailsPage(_outlookService);
+        _page     = new UnreadEmailsPage(_outlookService);
         _bandItem = new OutlookDockBand(_page);
 
         _outlookCommand = new CommandItem(_page)
@@ -31,15 +31,20 @@ public sealed partial class OutlookUnreadMailCommandProvider : CommandProvider
         };
 
         _outlookService.UnreadCountChanged += OnCountChanged;
+        _outlookService.NewEmailsArrived   += OnNewEmailsArrived;
         _ = _outlookService.RefreshAsync();
     }
 
     private void OnCountChanged(int count)
     {
-        // Mise à jour via PropertyChanged uniquement — jamais RaiseItemsChanged
-        // RaiseItemsChanged provoque une reconstruction des dock bands → disparition
         _bandItem.UpdateCount(count);
         _outlookCommand.Subtitle = DescribeCount(count);
+    }
+
+    private void OnNewEmailsArrived(int delta)
+    {
+        var newestUnread = _outlookService.RecentEmails.FirstOrDefault(e => e.IsUnread);
+        _bandItem.NotifyNewEmail(_outlookService.UnreadCount, newestUnread);
     }
 
     public override ICommandItem[] TopLevelCommands()
@@ -77,6 +82,7 @@ public sealed partial class OutlookUnreadMailCommandProvider : CommandProvider
         if (_disposed) return;
         _disposed = true;
         _outlookService.UnreadCountChanged -= OnCountChanged;
+        _outlookService.NewEmailsArrived   -= OnNewEmailsArrived;
         _outlookService.Dispose();
     }
 }

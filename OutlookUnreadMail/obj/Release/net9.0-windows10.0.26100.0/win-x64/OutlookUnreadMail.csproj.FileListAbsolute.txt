@@ -70,3 +70,4 @@ C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail
 C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\Release\net9.0-windows10.0.26100.0\win-x64\MultipleQualifiersPerDimensionFound.txt
 C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\Release\net9.0-windows10.0.26100.0\win-x64\ProjectArchitectures.txt
 C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\Release\net9.0-windows10.0.26100.0\win-x64\.winmd_cache\$Microsoft.CommandPalette.Extensions.winmd_639081364540000000.json
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookUnreadMail\obj\Release\net9.0-windows10.0.26100.0\win-x64\OutlookUnreadMail.sourcelink.json

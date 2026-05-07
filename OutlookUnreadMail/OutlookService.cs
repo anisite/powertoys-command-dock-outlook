@@ -5,8 +5,10 @@ namespace OutlookUnreadMailExtension;
 public sealed class OutlookService : IDisposable
 {
     public event Action<int>? UnreadCountChanged;
+    public event Action<int>?  NewEmailsArrived;   // delta (nb de nouveaux non-lus)
 
     public int UnreadCount { get; private set; } = -1;
+    private int _previousUnreadCount = -1;
     public string? LastError { get; private set; }
     public IReadOnlyList<EmailInfo> RecentEmails { get; private set; } = [];
 
@@ -31,10 +33,15 @@ public sealed class OutlookService : IDisposable
         try
         {
             var (count, emails, error) = await Task.Run(QueryOutlook);
+            int prev = _previousUnreadCount;
             UnreadCount = count;
+            _previousUnreadCount = count;
             RecentEmails = emails;
             LastError = error;
             UnreadCountChanged?.Invoke(count);
+
+            if (count >= 0 && prev >= 0 && count > prev)
+                NewEmailsArrived?.Invoke(count - prev);
 
             if (count >= 0 && !_eventsSubscribed)
                 await Task.Run(SubscribeInboxEvents);
@@ -184,17 +191,19 @@ public sealed class OutlookService : IDisposable
                         if (entryId.Length == 0) continue;
 
                         string subject     = NonEmpty(SafeGet(() => (string?)mail.Subject,     null), "(Aucun objet)");
-                        string senderName  = NonEmpty(SafeGet(() => (string?)mail.SenderName,  null), "Expéditeur inconnu");
+                        string senderName  = GetSenderName(mail);
+                        string senderEmail = SafeGet(() => (string?)mail.SenderEmailAddress, null) ?? "";
                         DateTime received  = SafeGet(() => (DateTime)mail.ReceivedTime, DateTime.MinValue);
                         bool isUnread      = SafeGet(() => (bool)mail.UnRead,           false);
 
                         emails.Add(new EmailInfo
                         {
-                            EntryId    = entryId,
-                            Subject    = subject,
-                            SenderName = senderName,
-                            Received   = received,
-                            IsUnread   = isUnread,
+                            EntryId     = entryId,
+                            Subject     = subject,
+                            SenderName  = senderName,
+                            SenderEmail = senderEmail,
+                            Received    = received,
+                            IsUnread    = isUnread,
                         });
                     }
                     catch { }
@@ -234,6 +243,128 @@ public sealed class OutlookService : IDisposable
     {
         try { return getter(); }
         catch { return fallback; }
+    }
+
+    private static string GetSenderName(dynamic mail)
+    {
+        // Try multiple properties that might contain sender information
+        string[] possibleNames = [
+            SafeGet(() => (string?)mail.SenderName, null),
+            SafeGet(() => (string?)mail.From, null),
+            SafeGet(() => mail.Sender?.Name, null),
+            SafeGet(() => (string?)mail.SentOnBehalfOfName, null),
+            SafeGet(() => (string?)mail.ReplyRecipientNames, null),
+        ];
+
+        foreach (var name in possibleNames)
+        {
+            if (!string.IsNullOrWhiteSpace(name))
+                return name.Trim();
+        }
+
+        // Try to extract sender from email address if available
+        string senderEmail = SafeGet(() => (string?)mail.SenderEmailAddress, null) ?? "";
+        if (!string.IsNullOrWhiteSpace(senderEmail))
+        {
+            // Extract name from email address (before @)
+            int atIndex = senderEmail.IndexOf('@');
+            if (atIndex > 0)
+            {
+                string possibleName = senderEmail.Substring(0, atIndex);
+                // Clean up common prefixes/suffixes
+                possibleName = possibleName.Replace('.', ' ').Replace('_', ' ').Replace('-', ' ');
+                // Capitalize first letter of each word
+                possibleName = CapitalizeWords(possibleName);
+                if (possibleName.Length > 0)
+                    return possibleName;
+            }
+            // If we can't extract a name, at least show the domain
+            int dotIndex = senderEmail.LastIndexOf('.');
+            if (dotIndex > 0 && dotIndex < senderEmail.Length - 1)
+            {
+                return senderEmail.Substring(dotIndex + 1).ToUpper();
+            }
+        }
+
+        // Try other properties that might give us a clue about the sender
+        string[] otherClues = [
+            SafeGet(() => (string?)mail.ConversationTopic, null),
+            SafeGet(() => (string?)mail.ConversationIndex, null),
+        ];
+
+        foreach (var clue in otherClues)
+        {
+            if (!string.IsNullOrWhiteSpace(clue))
+            {
+                // If it's a conversation topic, try to extract a name from it
+                if (clue.Contains(" - ") || clue.Contains(": "))
+                {
+                    var parts = clue.Split(new[] { " - ", ": " }, StringSplitOptions.None);
+                    if (parts.Length > 1 && parts[0].Length > 0)
+                    {
+                        return parts[0].Trim();
+                    }
+                }
+            }
+        }
+
+        // Last resort: try to get info from recipients (might indicate internal sender)
+        try
+        {
+            dynamic recipients = mail.Recipients;
+            if (recipients != null && recipients.Count > 0)
+            {
+                // Check if this is an internal email by looking at recipient domains
+                for (int i = 1; i <= Math.Min(recipients.Count, 3); i++)
+                {
+                    try
+                    {
+                        dynamic recipient = recipients[i];
+                        string recipientAddress = SafeGet(() => (string?)recipient.Address, null);
+                        if (!string.IsNullOrWhiteSpace(recipientAddress) && recipientAddress.Contains("@"))
+                        {
+                            // If recipient is internal, sender might be internal too
+                            if (IsInternalDomain(recipientAddress))
+                            {
+                                return "Expéditeur interne";
+                            }
+                        }
+                    }
+                    catch { }
+                }
+            }
+        }
+        catch { }
+
+        return "Expéditeur inconnu";
+    }
+
+    private static string CapitalizeWords(string input)
+    {
+        if (string.IsNullOrEmpty(input)) return input;
+
+        var words = input.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < words.Length; i++)
+        {
+            if (words[i].Length > 0)
+            {
+                words[i] = char.ToUpper(words[i][0]) + words[i].Substring(1).ToLower();
+            }
+        }
+        return string.Join(" ", words);
+    }
+
+    private static bool IsInternalDomain(string email)
+    {
+        if (string.IsNullOrEmpty(email)) return false;
+
+        int atIndex = email.IndexOf('@');
+        if (atIndex <= 0) return false;
+
+        string domain = email.Substring(atIndex + 1).ToLower();
+        // Common internal domains - you might want to customize this
+        string[] internalDomains = ["company.com", "internal.local", "exchange.local"];
+        return internalDomains.Any(d => domain.Contains(d));
     }
 
     private static string NonEmpty(string? value, string fallback)

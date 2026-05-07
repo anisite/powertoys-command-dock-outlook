@@ -1,0 +1,15 @@
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.AssemblyInfoInputs.cache
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.AssemblyInfo.cs
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.csproj.CoreCompileInputs.cache
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.sourcelink.json
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\bin\Debug\net10.0\OutlookTest.exe
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\bin\Debug\net10.0\OutlookTest.deps.json
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\bin\Debug\net10.0\OutlookTest.runtimeconfig.json
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\bin\Debug\net10.0\OutlookTest.dll
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\bin\Debug\net10.0\OutlookTest.pdb
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.dll
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\refint\OutlookTest.dll
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.pdb
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\OutlookTest.genruntimeconfig.cache
+C:\Users\cotda05\source\anisite\powertoys-command-dock-outlook\OutlookTest\obj\Debug\net10.0\ref\OutlookTest.dll
