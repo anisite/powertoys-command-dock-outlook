@@ -7,7 +7,7 @@
 
     For more information on package manifest files, see http://go.microsoft.com/fwlink/?LinkID=241727
   -->
-  <Identity Name="OutlookUnreadMailExtension" Publisher="CN=Developer" Version="1.0.0.42" ProcessorArchitecture="x64" />
+  <Identity Name="OutlookUnreadMailExtension" Publisher="CN=Developer" Version="1.0.0.46" ProcessorArchitecture="x64" />
   <Properties>
     <DisplayName>Outlook - Courriels non lus</DisplayName>
     <PublisherDisplayName>Developer</PublisherDisplayName>

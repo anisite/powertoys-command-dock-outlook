@@ -32,7 +32,7 @@ public sealed class OutlookService : IDisposable
             return;
         try
         {
-            var (count, emails, error) = await Task.Run(QueryOutlook);
+            var (count, emails, error) = await Task.Run(QueryOutlook).ConfigureAwait(false);
             int prev = _previousUnreadCount;
             UnreadCount = count;
             _previousUnreadCount = count;
@@ -44,7 +44,7 @@ public sealed class OutlookService : IDisposable
                 NewEmailsArrived?.Invoke(count - prev);
 
             if (count >= 0 && !_eventsSubscribed)
-                await Task.Run(SubscribeInboxEvents);
+                await Task.Run(SubscribeInboxEvents).ConfigureAwait(false);
         }
         finally
         {

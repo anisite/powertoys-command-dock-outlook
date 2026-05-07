@@ -19,6 +19,9 @@ public sealed partial class UnreadEmailsPage : ListPage
 
     public override IListItem[] GetItems()
     {
+        // Force un refresh synchrone à chaque ouverture de la liste pour avoir l'état réel d'Outlook
+        _outlookService.RefreshAsync().GetAwaiter().GetResult();
+
         var count  = _outlookService.UnreadCount;
         var emails = _outlookService.RecentEmails;
 

@@ -34,21 +34,21 @@ internal sealed partial class OutlookDockBand : ListItem
         _animCts = new CancellationTokenSource();
         var token = _animCts.Token;
 
-        // Titre informatif : sujet si disponible, sinon compteur
+        // Titre informatif : sujet si disponible, sinon compteur (sans emoji — l'icône animée suffit)
         bool hasSender = email?.SenderName is { Length: > 0 } s
                          && s != "Expéditeur inconnu";
         Title = email is not null
             ? (hasSender
-                ? $"📬 {Clip(email.SenderName, 12)}: {Clip(email.Subject, 22)}"
-                : $"📬 {Clip(email.Subject, 35)}")
-            : "📬 Nouveau courriel non lu";
+                ? $"{Clip(email.SenderName, 12)}: {Clip(email.Subject, 22)}"
+                : Clip(email.Subject, 35))
+            : "Nouveau courriel non lu";
 
         _ = Task.Run(async () =>
         {
             try
             {
                 string[] frames = ["🔔", "📬"];
-                for (int i = 0; i < 16; i++)          // 8 secondes
+                for (int i = 0; i < 60; i++)          // 30 secondes
                 {
                     token.ThrowIfCancellationRequested();
                     Icon = new IconInfo(frames[i % 2]);
